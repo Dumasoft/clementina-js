@@ -1,5 +1,6 @@
 import {SymbolButtonEnum, SymbolMdEnum} from './enums/symbol.md.enum'
 import {TypeEvent} from '../../enums/events/type.event'
+import {EditorColorPicker} from "./editor.color.picker";
 
 export class MDEditor {
     private readonly editor : HTMLTextAreaElement | undefined
@@ -23,6 +24,23 @@ export class MDEditor {
         this.assign_check()
         this.resalt_author()
         this.resalt_quote()
+        this.prepare_color_pickers()
+    }
+
+    private prepare_color_pickers(): void {
+        if (!this.editor) return
+
+        const replace = (start: number, end: number, text: string, cursor_start: number, cursor_end: number) =>
+            this.replace_range(start, end, text, cursor_start, cursor_end)
+
+        new EditorColorPicker(this.editor, replace, 'md-color-text', 'color')
+        new EditorColorPicker(this.editor, replace, 'md-color-highlight', 'background-color')
+    }
+
+    private replace_range(start: number, end: number, text: string, cursor_start: number, cursor_end: number): void {
+        if (!this.editor) return
+        this.editor.setRangeText(text, start, end, 'end')
+        this.editor.setSelectionRange(cursor_start, cursor_end)
     }
 
     private resalt_quote() {
@@ -64,8 +82,6 @@ export class MDEditor {
             })
         }
     }
-
-
 
     private prepare_tab() {
         const editor = this.editor
