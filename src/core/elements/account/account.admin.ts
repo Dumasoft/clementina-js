@@ -3,8 +3,6 @@ import {IOptionsMenu} from '../../interfaces/i.options.menu'
 import {MethodsHttp} from '../../enums/http/methods.http'
 import {HttpRequest} from '../../enums/http/http.request'
 import {TypeEvent} from '../../enums/events/type.event'
-import {get_full_url} from '../../util/functions'
-import {INFO_USER} from '../../constants/mocks/mock.info.user'
 import {Modal} from '../modal/modal'
 import {IOptionsModal} from '../../interfaces/i.options.modal'
 import {SIMPLE_MODAL, SIMPLE_MODAL_FOOTER} from "../../constants/mocks/mock.modal";
@@ -13,44 +11,7 @@ export class AccountAdmin extends GlobalElement {
     constructor(options: IOptionsMenu | null, document: Document) {
         super(options, document)
 
-        this.load_events()
         this.add_friend()
-    }
-
-    load_events() {
-        const limit = document.getElementById('limits-profile')
-        if (limit) {
-            const data = new FormData()
-            const id = limit.getAttribute('data-id')
-            if (id) {
-                data.append('user_id', id)
-
-                const request: HttpRequest = new HttpRequest(
-                    MethodsHttp.POST,
-                    get_full_url(this.getOptions().urls['INFO_PROFILE']),
-                )
-
-                request.prepare_content(data)
-                request.call()
-                    .then((data: any) => {
-                        limit.innerHTML = ''
-                        const icon_books = 'fa-duotone fa-books'
-                        const icon_notes = 'fa-duotone fa-notebook'
-                        const icon_size = 'fa-duotone fa-memo-circle-info'
-                        const total_books = this.get_info_profile(data['total_books'], ' libros', icon_books)
-                        const total_notes = this.get_info_profile(data['total_notes'], ' notas', icon_notes)
-                        const size = this.get_info_profile(data['size'], ' megas', icon_size)
-                        limit.innerHTML = `${total_books}${total_notes}${size}`
-                    })
-                    .catch((error: any) => limit.innerHTML = '')
-            }
-        }
-    }
-
-    get_info_profile(data: number, text: string, icon_class: string): string {
-        return INFO_USER
-            .replace('{{ info_data }}', `${data} ${text}`)
-            .replace('{{ icon }}', icon_class)
     }
 
     add_friend() {
