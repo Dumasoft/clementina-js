@@ -14,7 +14,6 @@ export class AccountAdmin extends GlobalElement {
         super(options, document)
 
         this.load_events()
-        this.move_button_upload_file()
         this.add_friend()
     }
 
@@ -52,19 +51,6 @@ export class AccountAdmin extends GlobalElement {
         return INFO_USER
             .replace('{{ info_data }}', `${data} ${text}`)
             .replace('{{ icon }}', icon_class)
-    }
-
-    move_button_upload_file() {
-        const button_image: HTMLElement | null  = document.getElementById('button_image_user')
-        const div_button_image: HTMLElement | null = document.getElementById('button_image')
-
-        if (button_image && div_button_image) {
-            if (button_image.parentNode) {
-                button_image.parentNode.removeChild(button_image)
-            }
-
-            div_button_image.appendChild(button_image)
-        }
     }
 
     add_friend() {
