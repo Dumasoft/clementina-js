@@ -91,41 +91,29 @@ export const NOTE_MODAL = `
             </div>
 
             <div class="book-field">
-                <label for="md-editor">Título:</label>
+                <label for="id_text">Título:</label>
 
-                <div class="panel">
-                    <ul class="nav-tabs">
-                        <li class="active" data-id="editor">Editor</li>
-                        <li data-id="preview-editor" data-url="http://localhost:8080/editor/api/v1/md_to_html">Previsualización</li>
+                <div class="editormd">
+                    <ul class="editormd--tabs">
+                        <li class="active" data-md-tab="editor">Editor</li>
+                        <li data-md-tab="preview">Previsualización</li>
                     </ul>
-                    <div class="panel--body">
-                        <div class="tab-pane active" id="editor">
-                            <div class="editormd">
-                                <div class="editormd--header">
-                                    <ul>
-                                        <li><a href="#" id="md-h"><i class="fa-solid fa-h"></i></a></li>
-                                        <li><a href="#" id="md-bold"><i class="fa-solid fa-bold"></i></a></li>
-                                        <li><a href="#" id="md-italic"><i class="fa-solid fa-italic"></i></a></li>
-                                        <li><a href="#" id="md-quote"><i class="fa-solid fa-block-quote"></i></a></li>
-                                        <li><a href="#" id="md-code"><i class="fa-solid fa-code"></i></a></li>
-                                        <li><a href="#" id="md-li"><i class="fa-solid fa-list"></i></a></li>
-                                        <li><a href="#" id="md-ol"><i class="fa-sharp fa-solid fa-list-ol"></i></a></li>
-                                        <li><a href="#" id="md-list-check"><i class="fa-sharp fa-solid fa-list-check"></i></a></li>
-                                        <li><a href="#" id="md-resalt-author"><i class="fa-solid fa-at"></i></a></li>
-                                        <li><a href="#" id="md-resalt-quote"><i class="fa-duotone fa-quote-left"></i></a></li>
-                                    </ul>
-                                </div>
-                                <div class="editormd--content">
-                                    <label for="md-editor"></label>
-                                    <textarea name="text" id="md-editor"></textarea>
-                                </div>
-                                <div class="editormd--footer"></div>
-                            </div>
-                        </div>
-                        <div class="tab-pane" id="preview-editor">
-                            <div class="editormd--preview text-justify" id="md-preview"></div>
-                        </div>
+                    <div class="editormd--pane active" data-md-pane="editor">
+                        <ul class="editormd--toolbar">
+                            <li><a href="#" title="Título" data-md-line="# "><i class="fa-solid fa-h"></i></a></li>
+                            <li><a href="#" title="Negrita" data-md-before="**"><i class="fa-solid fa-bold"></i></a></li>
+                            <li><a href="#" title="Cursiva" data-md-before="_"><i class="fa-solid fa-italic"></i></a></li>
+                            <li><a href="#" title="Cita" data-md-line="> "><i class="fa-solid fa-block-quote"></i></a></li>
+                            <li><a href="#" title="Código" data-md-before="\`\`\`"><i class="fa-solid fa-code"></i></a></li>
+                            <li><a href="#" title="Lista" data-md-line="- "><i class="fa-solid fa-list"></i></a></li>
+                            <li><a href="#" title="Lista numerada" data-md-line="1. "><i class="fa-sharp fa-solid fa-list-ol"></i></a></li>
+                            <li><a href="#" title="Lista de tareas" data-md-line="- [ ] "><i class="fa-sharp fa-solid fa-list-check"></i></a></li>
+                            <li><a href="#" title="Autor" data-md-before='<span style="color: #B079AB">**' data-md-after="**</span>"><i class="fa-solid fa-at"></i></a></li>
+                            <li><a href="#" title="Cita destacada" data-md-before='<span style="color: #4A9A6E">**' data-md-after="**</span>"><i class="fa-duotone fa-quote-left"></i></a></li>
+                        </ul>
+                        <textarea name="text" id="id_text"></textarea>
                     </div>
+                    <div class="editormd--pane editormd--preview" data-md-pane="preview"></div>
                 </div>
             </div>
         </div>

@@ -2,8 +2,6 @@ import {GlobalElement} from "../elements/global.element";
 import {Modal} from "../elements/modal/modal";
 import {IOptionsModal} from "../interfaces/i.options.modal";
 import {NOTE_MODAL, NOTE_MODAL_FOOTER} from "../constants/mocks/mock.modal";
-import {MDEditor} from "../elements/editor/md.editor";
-import {PanelSelector} from "../elements/panel/panel.selector";
 import {MethodsHttp} from "../enums/http/methods.http";
 import {TypeEvent} from "../enums/events/type.event";
 import {HttpRequest} from "../enums/http/http.request";
@@ -75,8 +73,9 @@ export class Note extends GlobalElement {
                     })
 
 
-                    new MDEditor()
-                    new PanelSelector()
+                    // El editor y su previsualización los pone la librería editormd, que carga la página.
+                    const editormd = (window as any).EditorMD
+                    editormd?.init(document)
                 }
             })
         }
@@ -127,8 +126,9 @@ export class Note extends GlobalElement {
 
                 this.setValuesInInputs(data)
 
-                new MDEditor()
-                new PanelSelector()
+                // El editor y su previsualización los pone la librería editormd, que carga la página.
+                const editormd = (window as any).EditorMD
+                editormd?.init(document)
             })
         })
     }

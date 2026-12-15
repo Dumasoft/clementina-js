@@ -5,8 +5,6 @@ import {LogViewer} from './elements/logviewer/log.viewer'
 import {Contact} from './elements/contact/contact'
 import {ConfigureAdmin} from './elements/admin/configure.admin'
 import {Editor} from './elements/editor/editor';
-import {MDEditor} from "./elements/editor/md.editor";
-import {PanelSelector} from "./elements/panel/panel.selector";
 import {Book} from "./library/book";
 
 export class BookRiders {
@@ -26,8 +24,6 @@ export class BookRiders {
         contact.change_base_url('https://dumasoft.io')
         new ConfigureAdmin()
         new Editor()
-        new MDEditor()
-        new PanelSelector()
     }
 
     // TODO: RECOLOCAR
