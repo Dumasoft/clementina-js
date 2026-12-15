@@ -104,27 +104,6 @@ export function show_hide_element(content: HTMLElement | null): boolean {
     return false
 }
 
-export function getCookie(name: string): string | null {
-    let cookieValue = null;
-    console.log(document.cookie)
-    if (document.cookie && document.cookie !== '') {
-        const cookies = document.cookie.split(';');
-        console.log(cookies)
-        for (let i = 0; i < cookies.length; i++) {
-            const cookie = cookies[i].trim();
-
-            // Does this cookie string begin with the name we want?
-            if (cookie.substring(0, name.length + 1) === (name + '=')) {
-                cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
-
-                break;
-            }
-        }
-    }
-
-    return cookieValue;
-}
-
 export function get_csrf(): string {
     const csrf_input: HTMLInputElement | null = document.querySelector('input[name="csrfmiddlewaretoken"]')
     return csrf_input ? csrf_input.value : ''
