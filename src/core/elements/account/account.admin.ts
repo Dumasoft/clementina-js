@@ -39,8 +39,8 @@ export class AccountAdmin extends GlobalElement {
                     request.call()
                         .then((data: any) => {
                             const options: IOptionsModal = {
-                                title: 'Solicitud enviada',
-                                message: 'La solicitud se ha enviado correctamente, espera a que el usuario acepte tu solicitud.',
+                                title: 'Solicitud de amistad',
+                                message: data['message'],
                                 mock_modal: SIMPLE_MODAL,
                                 mock_footer: SIMPLE_MODAL_FOOTER,
                                 footer: true
@@ -54,8 +54,8 @@ export class AccountAdmin extends GlobalElement {
                         })
                         .catch((error: any) => {
                             const options: IOptionsModal = {
-                                title: 'Error al enviar la solicitud',
-                                message: 'Error al enviar la solicitud, ponte en contacto con soporte.',
+                                title: 'Solicitud de amistad',
+                                message: 'No se ha podido completar, ponte en contacto con soporte.',
                                 mock_modal: SIMPLE_MODAL,
                                 mock_footer: SIMPLE_MODAL_FOOTER,
                                 footer: true
