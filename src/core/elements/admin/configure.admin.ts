@@ -31,6 +31,10 @@ export class ConfigureAdmin {
                 i.classList.add('fa-plus')
             }
 
+            if (div.classList.contains('delete-related')) {
+                i.classList.add('fa-trash')
+            }
+
             if (div.classList.contains('view-related')) {
                 i.classList.add('fa-duotone')
                 i.classList.add('fa-pen')

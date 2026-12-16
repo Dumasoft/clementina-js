@@ -30,6 +30,7 @@ export class Note extends GlobalElement {
                 request.call()
                     .then((data) => {
                         div_notes.innerHTML = data.html
+                        this.toggle_downloads(div_notes)
 
                         this.expand_notes()
                         this.new_note()
@@ -245,6 +246,14 @@ export class Note extends GlobalElement {
     get_csrf(): string {
         const input_csrf = document.querySelector('input[name="csrfmiddlewaretoken"]') as HTMLInputElement
         return input_csrf.value
+    }
+
+    // Las descargas de todas las notas, en la ficha del libro, solo se ven si el libro tiene alguna nota
+    toggle_downloads(div_notes: HTMLElement): void {
+        const downloads = document.getElementById('notes-downloads')
+        if (downloads) {
+            downloads.hidden = !div_notes.querySelector('.note')
+        }
     }
 
     refresh_notes(): void {
