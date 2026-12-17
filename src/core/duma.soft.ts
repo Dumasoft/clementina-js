@@ -1,6 +1,5 @@
 import {Menu} from "./elements/menu/menu";
 import {Layout} from "./elements/layout/layout";
-import {LogViewer} from "./elements/logviewer/log.viewer";
 import {Contact} from "./elements/contact/contact";
 import {ApexChartWeb} from "./elements/charts/apex.chart.web";
 import {GoogleMaps} from "./api/maps/google.maps";
@@ -16,8 +15,6 @@ export class DumaSoft {
     private load_general() {
         new Menu(null, document)
         new Layout({check_operation_system: false}, document)
-
-        new LogViewer()
 
         new Contact()
 

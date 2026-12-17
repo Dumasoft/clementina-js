@@ -1,7 +1,6 @@
 import {Menu} from './elements/menu/menu'
 import {Layout} from './elements/layout/layout'
 import {Note} from './notes/note'
-import {LogViewer} from './elements/logviewer/log.viewer'
 import {Contact} from './elements/contact/contact'
 import {ConfigureAdmin} from './elements/admin/configure.admin'
 import {Editor} from './elements/editor/editor';
@@ -19,7 +18,6 @@ export class BookRiders {
         new Layout({check_operation_system: false}, document)
         new Note(null, document)
         new Book(null, document)
-        new LogViewer()
         let contact = new Contact()
         contact.change_base_url('https://dumasoft.io')
         new ConfigureAdmin()
