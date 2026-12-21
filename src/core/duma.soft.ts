@@ -4,6 +4,7 @@ import {Contact} from "./elements/contact/contact";
 import {ApexChartWeb} from "./elements/charts/apex.chart.web";
 import {Todo} from "./elements/todo/todo";
 import {ConfigureAdmin} from "./elements/admin/configure.admin";
+import {Permissions} from "./elements/admin/permissions";
 
 export class DumaSoft {
     constructor(name_app: string) {
@@ -22,6 +23,7 @@ export class DumaSoft {
 
         new Todo(undefined, document)
         new ConfigureAdmin()
+        new Permissions(document)
 
         if (document.querySelector('.flatpickr-time-date')) {
             // @ts-ignore
