@@ -1,5 +1,6 @@
 import {Conversor} from "./elements/tools/conversor";
 import {Slider} from "./components/slider";
+import {DisclosureMenu} from "./elements/menu/disclosure.menu";
 
 export { Slider as default }
 
@@ -22,6 +23,7 @@ export class Hispt {
 
     load_general() {
         new Conversor()
+        DisclosureMenu.init(document)
 
         console.log('------')
         if (!window.customElements.get('dumasoft-slider')) {
