@@ -5,6 +5,7 @@ import {ApexChartWeb} from "./elements/charts/apex.chart.web";
 import {Todo} from "./elements/todo/todo";
 import {ConfigureAdmin} from "./elements/admin/configure.admin";
 import {Permissions} from "./elements/admin/permissions";
+import {DatePicker} from "./elements/calendar/date.picker";
 
 export class DumaSoft {
     constructor(name_app: string) {
@@ -25,21 +26,6 @@ export class DumaSoft {
         new ConfigureAdmin()
         new Permissions(document)
 
-        if (document.querySelector('.flatpickr-time-date')) {
-            // @ts-ignore
-            flatpickr('.flatpickr-time-date', {
-                dateFormat: 'd/m/Y'
-            });
-        }
-
-        if (document.querySelector('.flatpickr-time-hour')) {
-            // @ts-ignore
-            flatpickr('.flatpickr-time-hour', {
-                enableTime: true,
-                noCalendar: true,
-                dateFormat: "H:i",
-                time_24hr: true
-            });
-        }
+        new DatePicker(document)
     }
 }

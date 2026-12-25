@@ -1,6 +1,9 @@
 import ApexCharts from 'apexcharts';
 
+type EvolutionUnit = 'day' | 'week' | 'month'
+
 interface IEvolution {
+    unit?: EvolutionUnit
     categories: string[]
     created: number[]
     done: number[]
@@ -12,9 +15,18 @@ const SHORT_MONTHS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 's
 const DAYS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado']
 const SHORT_DAYS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb']
 
+const AXIS_FORMATS: Record<EvolutionUnit, string> = {day: 'd MMM', week: 'd MMM', month: 'MMM yyyy'}
+
+function tooltip_date(time: number, unit: EvolutionUnit): string {
+    const date = new Date(time)
+    const month = `${MONTHS[date.getUTCMonth()]} ${date.getUTCFullYear()}`
+
+    if (unit === 'month') return month
+    return `${unit === 'week' ? 'Semana del ' : ''}${date.getUTCDate()} ${month}`
+}
+
 export class ApexChartWeb {
     private readonly id_chart = 'chart-evolution'
-    // Los datos llegan en un <script type="application/json"> (json_script de Django): nada de eval
     private readonly id_data = 'chart-evolution-data'
 
     get_evolution() {
@@ -26,6 +38,7 @@ export class ApexChartWeb {
         }
 
         const evolution: IEvolution = JSON.parse(element_data.textContent || '{}')
+        const unit = evolution.unit || 'day'
         const styles = getComputedStyle(document.documentElement)
         const color_created = styles.getPropertyValue('--secondary-color').trim() || '#1A2D3C'
         const color_done = styles.getPropertyValue('--principal-color').trim() || '#F8485E'
@@ -54,14 +67,13 @@ export class ApexChartWeb {
                 type: 'gradient',
                 gradient: {shadeIntensity: 1, opacityFrom: .28, opacityTo: 0, stops: [0, 95]},
             },
-            // La leyenda ya está en la cabecera de la tarjeta, con los totales
             legend: {show: false},
             grid: {borderColor: '#E6E8EB', strokeDashArray: 4, padding: {left: 8, right: 8}},
             markers: {size: 0, hover: {size: 5}},
             xaxis: {
                 type: 'datetime',
                 categories: evolution.categories || [],
-                labels: {format: 'd MMM', style: {colors: '#8A9099'}},
+                labels: {format: AXIS_FORMATS[unit], style: {colors: '#8A9099'}},
                 axisBorder: {show: false},
                 axisTicks: {show: false},
                 tooltip: {enabled: false},
@@ -74,7 +86,7 @@ export class ApexChartWeb {
                     formatter: (value: number) => Number.isInteger(value) ? `${value}` : '',
                 },
             },
-            tooltip: {x: {format: 'd MMMM yyyy'}},
+            tooltip: {x: {formatter: (time: number) => tooltip_date(time, unit)}},
         }
 
         new ApexCharts(element_chart, options).render().then()

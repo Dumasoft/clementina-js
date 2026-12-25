@@ -12,12 +12,16 @@
         "dist"
     ],
     "dependencies": {
-        "@github/prettier-config": "^0.0.6",
-        "@types/googlemaps": "^3.43.3",
-        "@types/node": "^20.11.16",
         "apexcharts": "^3.45.2",
-        "chai": "^5.0.3",
         "chart.js": "^4.4.1",
+        "rxjs": "^7.0.0",
+        "rxjs-compat": "^6.6.7"
+    },
+    "devDependencies": {
+        "@github/prettier-config": "^0.0.6",
+        "@types/google.maps": "^3.67.1",
+        "@types/node": "^20.11.16",
+        "chai": "^5.0.3",
         "eslint": "^8.56.0",
         "eslint-plugin-github": "^4.10.1",
         "karma": "^6.3.16",
@@ -28,8 +32,6 @@
         "minify": "^7.0.2",
         "mocha": "^10.1.0",
         "rollup": "^2.47.0",
-        "rxjs": "^7.0.0",
-        "rxjs-compat": "^6.6.7",
         "ts-node": "^9.1.1",
         "typescript": "^5.3.3"
     },
