@@ -26,6 +26,7 @@
         "lint": "tsc --noEmit && oxlint src test",
         "build": "vite build && tsc --emitDeclarationOnly",
         "test": "vitest run",
+        "docs": "vite build --config vite.docs.config.mjs",
         "prepublishOnly": "pnpm run lint && pnpm run test && pnpm run build"
     },
     "repository": {

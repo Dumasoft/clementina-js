@@ -24,6 +24,8 @@ new DumaSoft('DumaSoft')
 El código está en `src/core`: `elements` (piezas de la página), `notes` y `library` (BookRiders) y `util` (peticiones y
 funciones comunes). Los tests, en `test`, arrancan cada aplicación completa con un servidor simulado.
 
+**Qué hace cada pieza, con ejemplos que funcionan:** abre `docs/index.html` en el navegador ([catálogo](#catálogo)).
+
 Al compilar un proyecto se usa lo que haya en esta carpeta en ese momento: comprueba antes en qué rama estás.
 
 | Módulo | HISPT | DumaSoft | BookRiders |
@@ -54,6 +56,7 @@ compilar DumaSoft, que toma ApexCharts de esta carpeta.
 | `pnpm run lint` | Revisa los tipos y el código |
 | `pnpm test` | Pasa los tests en Chrome, sin abrir ventana |
 | `pnpm run build` | Genera `dist/` (los proyectos no lo necesitan) |
+| `pnpm run docs` | Actualiza el código que usa el catálogo |
 | `pnpm audit` | Busca vulnerabilidades conocidas en las dependencias |
 
 ## Llevar un cambio a un proyecto
@@ -66,6 +69,46 @@ compilar DumaSoft, que toma ApexCharts de esta carpeta.
 
 DumaSoft genera además `apexcharts.<hash>.min.js`. Lo pide `app.<hash>.min.js` cuando la página tiene la gráfica, así
 que no va en las plantillas, pero tiene que estar en la misma carpeta.
+
+## Catálogo
+
+`docs/index.html` enseña las piezas de cada proyecto funcionando, con el HTML que esperan y sus atributos. Se abre sin
+servidor. Los estilos son los del catálogo de tofe-css, que tiene que estar en la carpeta de al lado.
+
+Después de cambiar algo en `src`, ejecuta `pnpm run docs` y sube también `docs/generado`, que no se edita a mano.
+
+Las piezas se describen en `docs/piezas`. Al añadir una a la librería:
+
+1. Expórtala en `docs/catalogo/entrada.js`.
+2. Descríbela en `docs/piezas`:
+
+```js
+{
+    id: 'copiar',                                // único
+    nombre: 'Botón de copiar', clase: 'CopyButton',
+    grupo: 'Web',                                // uno de los grupos de docs/catalogo/proyectos.js
+    en: ['dumasoft'],                            // proyectos que la cargan
+    archivos: ['elements/copy/copy.button'],     // dentro de src/core, sin .ts
+    nota: 'Qué hace, en una o dos frases.',
+    datos: [['data-copy', 'El texto que se copia.']],
+    html: `<button data-copy="hola"><i></i></button>`,
+}
+```
+
+| Campo opcional | Para qué |
+|---|---|
+| `ctx`, `css`, `cuerpo` | `'admin'` si es del admin, hojas de `docs/django` de tofe-css que necesita y clase del `body` |
+| `alto`, `movil`, `suelto` | Alto fijo en píxeles, ancho de móvil y sin margen |
+| `uso`, `iniciar` | Cómo se arranca, si no basta con `new Clase()`: el código que se enseña y el que se ejecuta |
+| `antes` | Función que se ejecuta antes de arrancarla |
+| `librerias` | Ficheros de `docs/librerias` que carga antes |
+| `servidor`, `peticiones` | Lo que responde el servidor de mentira y su explicación |
+| `necesita` | Avisos: qué tiene que haber en la página |
+
+`pnpm test` falla si falta una pieza en el catálogo o si `en` no coincide con lo que carga cada proyecto.
+
+El repositorio es público: antes de añadir una librería a `docs/librerias`, comprueba que su licencia lo permite y
+apúntala en `docs/LICENCIAS.md`.
 
 ## Seguridad
 
