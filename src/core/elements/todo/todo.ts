@@ -3,15 +3,14 @@ import {ConfigureApi} from "../../api/settings/configure.api";
 
 /**
  * Lista de tareas pendientes del panel del admin (#list-notes): cada casilla marca o desmarca la tarea
- * en la API y actualiza la fila y el contador de pendientes ([data-panel-pending]) sin recargar.
+ * en el servidor (la URL de cada tarea va en su data-url) y actualiza la fila y el contador de pendientes
+ * ([data-panel-pending]) sin recargar.
  */
 export class Todo extends GlobalElement {
-    private readonly base_url: string
     private readonly id_todo = 'list-notes'
 
     constructor(options: any, document: Document) {
         super(options, document)
-        this.base_url = window.location.origin
         this.load_events()
     }
 
@@ -28,12 +27,12 @@ export class Todo extends GlobalElement {
     check_task(task: HTMLInputElement) {
         task.addEventListener('change', () => {
             const list_events = document.getElementById(this.id_todo)
+            const url = task.getAttribute('data-url')
 
-            if (!list_events) {
+            if (!list_events || !url) {
                 return
             }
 
-            const id = task.getAttribute('data-id')
             const done = task.checked
             const data = new FormData()
             const headers = new ConfigureApi().prepare_header_token(list_events)
@@ -41,8 +40,8 @@ export class Todo extends GlobalElement {
             data.append('done', done ? 'true' : 'false')
             this.paint(task, done)
 
-            fetch(`${this.base_url}/api/v1/todo/taks/${id}/`, {
-                method: 'PATCH', headers: headers, body: data, credentials: 'same-origin',
+            fetch(url, {
+                method: 'POST', headers: headers, body: data, credentials: 'same-origin',
             })
                 .then((response: Response) => {
                     if (!response.ok) {
@@ -50,7 +49,7 @@ export class Todo extends GlobalElement {
                     }
                 })
                 .catch((error) => {
-                    // Si la API falla, la casilla y el contador vuelven a como estaban
+                    // Si la petición falla, la casilla y el contador vuelven a como estaban
                     console.log('ERROR', error)
                     task.checked = !done
                     this.paint(task, !done)

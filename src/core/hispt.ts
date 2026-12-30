@@ -1,6 +1,8 @@
 import {Conversor} from "./elements/tools/conversor";
 import {Slider} from "./components/slider";
 import {DisclosureMenu} from "./elements/menu/disclosure.menu";
+import {DatePicker} from "./elements/calendar/date.picker";
+import {Permissions} from "./elements/admin/permissions";
 
 export { Slider as default }
 
@@ -24,6 +26,10 @@ export class Hispt {
     load_general() {
         new Conversor()
         DisclosureMenu.init(document)
+        // Calendario y reloj de los formularios del admin (flatpickr lo carga el propio campo)
+        new DatePicker(document)
+        // Contador de permisos elegidos de cada aplicación, en usuarios y grupos
+        new Permissions(document)
 
         console.log('------')
         if (!window.customElements.get('dumasoft-slider')) {
