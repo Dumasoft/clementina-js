@@ -1,6 +1,5 @@
 import {Menu} from "./elements/menu/menu";
 import {Layout} from "./elements/layout/layout";
-import {Contact} from "./elements/contact/contact";
 import {ApexChartWeb} from "./elements/charts/apex.chart.web";
 import {Todo} from "./elements/todo/todo";
 import {ConfigureAdmin} from "./elements/admin/configure.admin";
@@ -16,8 +15,6 @@ export class DumaSoft {
     private load_general() {
         new Menu(null, document)
         new Layout({check_operation_system: false}, document)
-
-        new Contact()
 
         // Panel de la portada del admin: gráfica de tareas
         new ApexChartWeb().get_evolution()
