@@ -1,57 +1,36 @@
-import {GlobalElement} from "../elements/global.element";
-
-export class Book extends GlobalElement {
-    constructor(options: any, document: Document) {
-        super(options, document);
-        this.load_events()
-    }
-
-    load_events() {
+/**
+ * Ficha de un libro personal: alterna entre ver sus datos y editarlos.
+ */
+export class Book {
+    constructor() {
+        const data = document.getElementById('book-data')
+        const form = document.getElementById('book-form')
+        const submit = document.getElementById('submit-form')
         const button_edit = document.getElementById('edit-personal-book')
-        let card_book_data = document.getElementById('book-data')
-        const book_form = document.getElementById('book-form')
-        let submit_form = document.getElementById('submit-form')
-        const item_close_edit = document.getElementById('close-edit')
 
-        if (button_edit && card_book_data && book_form && submit_form) {
-            this.open_edit(button_edit, card_book_data, book_form,  submit_form)
+        if (!data || !form || !submit) {
+            return
         }
 
-        if (item_close_edit && card_book_data && book_form && submit_form) {
-            this.close_edit(item_close_edit, card_book_data, book_form, submit_form)
+        const show = (editing: boolean) => {
+            data.style.display = editing ? 'none' : 'grid'
+            form.style.display = editing ? 'block' : 'none'
+            submit.style.display = editing ? 'flex' : 'none'
         }
-    }
 
-    open_edit(
-        button_edit: HTMLElement,
-        card_book_data: HTMLElement,
-        book_form: HTMLElement,
-        submit_form: HTMLElement
-    ) {
-        book_form.style.display = 'none'
-        submit_form.style.display = 'none'
+        // Sin botón de editar, como en el admin, el formulario está siempre a la vista
+        if (button_edit) {
+            form.style.display = 'none'
+            submit.style.display = 'none'
+            button_edit.addEventListener('click', (event) => {
+                event.preventDefault()
+                show(true)
+            })
+        }
 
-        button_edit.addEventListener('click', function (evt) {
-            evt.preventDefault()
-
-            card_book_data.style.display = 'none'
-            book_form.style.display = 'block'
-            submit_form.style.display = 'flex'
-        });
-    }
-
-    close_edit(
-        close_button_edit: HTMLElement,
-        card_book_data: HTMLElement,
-        book_form: HTMLElement,
-        submit_form: HTMLElement
-    ) {
-        close_button_edit.addEventListener('click', function (evt) {
-            evt.preventDefault()
-
-            card_book_data.style.display = 'grid'
-            book_form.style.display = 'none'
-            submit_form.style.display = 'none'
+        document.getElementById('close-edit')?.addEventListener('click', (event) => {
+            event.preventDefault()
+            show(false)
         })
     }
 }

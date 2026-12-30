@@ -4,6 +4,7 @@
         "target": "esnext",
         "strict": true,
         "moduleResolution": "Node",
+        "allowSyntheticDefaultImports": true,
         "declaration": true,
         "outDir": "dist",
         "lib": ["esnext.intl", "dom", "dom.iterable", "esnext"],

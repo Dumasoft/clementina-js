@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Catálogo de clementina-js</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="catalogo/catalogo.css">
+</head>
+<body>
+    <header class="barra">
+        <h1 class="barra__titulo">clementina-js</h1>
+        <nav class="opciones" id="proyectos" aria-label="Proyecto"></nav>
+    </header>
+    <div class="cuerpo">
+        <aside class="indice">
+            <label class="indice__buscar">Buscar <input type="search" id="buscar" placeholder="Nombre, clase o atributo"></label>
+            <nav id="indice" aria-label="Piezas"></nav>
+        </aside>
+        <main id="piezas" tabindex="-1"></main>
+    </div>
+    <script src="catalogo/proyectos.js"></script>
+    <script src="piezas/web.js"></script>
+    <script src="piezas/admin.js"></script>
+    <script src="piezas/libros.js"></script>
+    <script src="piezas/comunes.js"></script>
+    <script src="catalogo/catalogo.js"></script>
+</body>
+</html>

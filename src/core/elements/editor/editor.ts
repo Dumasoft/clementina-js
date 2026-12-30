@@ -1,42 +1,26 @@
-import {show_hide_element} from "../../util/functions";
-
+/**
+ * Presentación de una nota: pliega y despliega el contenido de sus subnotas.
+ */
 export class Editor {
-    private child_notes: NodeListOf<HTMLInputElement> | undefined
-
     constructor() {
-        this.prepareElements()
-        this.createEvents()
-    }
-
-    prepareElements() {
-        this.child_notes = document.querySelectorAll('.show-content-lector')
-    }
-
-    createEvents() {
-        this.eventShowNotesLector()
-    }
-
-    eventShowNotesLector() {
-        if (this.child_notes) {
-            for (let note of this.child_notes) {
-                note.addEventListener('click', function () {
-                    // @ts-ignore
-                    const content: HTMLElement | null = note
-                        .parentNode
-                        .parentNode
-                        .parentNode
-                        .querySelector('.presentation-grid--content')
-
-                    const i = note.querySelector('i')
-
-                    const show = show_hide_element(content)
-
-                    if (i) {
-                        i.classList.remove((show) ? 'fa-chevron-right' : 'fa-chevron-down')
-                        i.classList.add((show) ? 'fa-chevron-down' : 'fa-chevron-right')
-                    }
-                })
-            }
+        for (const button of document.querySelectorAll<HTMLElement>('.show-content-lector')) {
+            button.addEventListener('click', () => this.toggle(button))
         }
+    }
+
+    private toggle(button: HTMLElement) {
+        // Botón → acciones → cabecera → subnota
+        const note = button.parentElement?.parentElement?.parentElement
+        const content = note?.querySelector<HTMLElement>('.presentation-grid--content')
+        if (!content) {
+            return
+        }
+
+        const show = content.style.display === 'none'
+        content.style.display = show ? 'block' : 'none'
+
+        const icon = button.querySelector('i')
+        icon?.classList.toggle('fa-chevron-down', show)
+        icon?.classList.toggle('fa-chevron-right', !show)
     }
 }
