@@ -1,28 +1,23 @@
-import {Menu} from "./elements/menu/menu";
-import {Layout} from "./elements/layout/layout";
-import {ApexChartWeb} from "./elements/charts/apex.chart.web";
-import {Todo} from "./elements/todo/todo";
-import {ConfigureAdmin} from "./elements/admin/configure.admin";
-import {Permissions} from "./elements/admin/permissions";
-import {DatePicker} from "./elements/calendar/date.picker";
+import {Menu} from './elements/menu/menu'
+import {Layout} from './elements/layout/layout'
+import {ApexChartWeb} from './elements/charts/apex.chart.web'
+import {Todo} from './elements/todo/todo'
+import {ConfigureAdmin} from './elements/admin/configure.admin'
+import {Permissions} from './elements/admin/permissions'
+import {DatePicker} from './elements/calendar/date.picker'
+import {welcome} from './util/functions'
 
 export class DumaSoft {
     constructor(name_app: string) {
-        console.log(`%c Bienvenido a ${name_app}`, 'color: #F8485E; font-size: 15px; font-weight: bold;')
-        this.load_general()
-    }
+        welcome(name_app, '#F8485E')
 
-    private load_general() {
-        new Menu(null, document)
-        new Layout({check_operation_system: false}, document)
-
+        new Menu()
+        new Layout()
         // Panel de la portada del admin: gráfica de tareas
         new ApexChartWeb().get_evolution()
-
-        new Todo(undefined, document)
+        new Todo()
         new ConfigureAdmin()
         new Permissions(document)
-
         new DatePicker(document)
     }
 }

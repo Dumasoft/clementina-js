@@ -1,6 +1,6 @@
 export const NOTE_MODAL = `
 <div class="modal">
-    <div class="modal--general modal--big" id="{{ id_modal }}">
+    <div class="modal--general modal--big">
         <div class="modal--header">
             <div class="modal--title">
                 <h1></h1>
@@ -95,17 +95,13 @@ export const NOTE_MODAL = `
             </div>
         </div>
 
-        {{ footer_modal }}
-    </div>
-</div>
-`
-
-export const NOTE_MODAL_FOOTER = `
-<div class="modal--message"></div>
-<div class="modal--footer">
-    <div class="modal--buttons">
-        <button class="btn btn--book btn--primary" id="modal-acept">Guardar</button>
-        <button class="btn btn--book btn--danger" id="modal-cancel">Cancelar</button>
+        <div class="modal--message"></div>
+        <div class="modal--footer">
+            <div class="modal--buttons">
+                <button class="btn btn--book btn--primary" id="modal-accept">Guardar</button>
+                <button class="btn btn--book btn--danger" id="modal-cancel">Cancelar</button>
+            </div>
+        </div>
     </div>
 </div>
 `

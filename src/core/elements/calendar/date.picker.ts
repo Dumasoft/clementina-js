@@ -1,4 +1,5 @@
-declare const flatpickr: any
+// La carga la propia página, con el campo de fecha
+declare function flatpickr(input: HTMLInputElement, options: object): {toggle(): void}
 
 const LOCALE = {
     firstDayOfWeek: 1,
@@ -37,7 +38,7 @@ export class DatePicker {
         const input = element.querySelector<HTMLInputElement>('.flatpickr-time-date, .flatpickr-time-hour')
         const icon = element.querySelector<HTMLElement>('[data-toggle]')
 
-        if (!input || (input as any)._flatpickr) return
+        if (!input || '_flatpickr' in input) return
 
         const options = input.classList.contains('flatpickr-time-date') ? DATE_OPTIONS : TIME_OPTIONS
         const picker = flatpickr(input, {

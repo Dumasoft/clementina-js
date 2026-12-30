@@ -1,15 +1,13 @@
-import {Conversor} from "./elements/tools/conversor";
-import {DisclosureMenu} from "./elements/menu/disclosure.menu";
-import {DatePicker} from "./elements/calendar/date.picker";
-import {Permissions} from "./elements/admin/permissions";
+import {Conversor} from './elements/tools/conversor'
+import {DisclosureMenu} from './elements/menu/disclosure.menu'
+import {DatePicker} from './elements/calendar/date.picker'
+import {Permissions} from './elements/admin/permissions'
+import {welcome} from './util/functions'
 
 export class Hispt {
     constructor(name_app: string) {
-        console.log(`%c Bienvenido a ${name_app}`, 'color: #990000; font-size: 15px; font-weight: bold;')
-        this.load_general()
-    }
+        welcome(name_app, '#990000')
 
-    load_general() {
         new Conversor()
         DisclosureMenu.init(document)
         // Calendario y reloj de los formularios del admin (flatpickr lo carga el propio campo)
