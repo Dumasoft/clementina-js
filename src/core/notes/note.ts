@@ -52,7 +52,6 @@ export class Note extends GlobalElement {
                 if (url) {
                     const options: IOptionsModal = {
                         title: 'Nueva nota',
-                        message: 'Nueva nota',
                         mock_modal: NOTE_MODAL,
                         mock_footer: NOTE_MODAL_FOOTER,
                         footer: true
@@ -93,7 +92,6 @@ export class Note extends GlobalElement {
 
                 const options: IOptionsModal = {
                     title: `Editar nota`,
-                    message: '',
                     mock_modal: NOTE_MODAL,
                     mock_footer: NOTE_MODAL_FOOTER,
                     footer: true

@@ -3,7 +3,7 @@ export const NOTE_MODAL = `
     <div class="modal--general modal--big" id="{{ id_modal }}">
         <div class="modal--header">
             <div class="modal--title">
-                <h1>{{ title_modal }}</h1>
+                <h1></h1>
             </div>
 
             <div class="modal--options">

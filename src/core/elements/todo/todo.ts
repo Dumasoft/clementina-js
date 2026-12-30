@@ -1,5 +1,6 @@
 import {GlobalElement} from "../global.element";
 import {ConfigureApi} from "../../api/settings/configure.api";
+import {is_same_origin} from "../../util/functions";
 
 /**
  * Lista de tareas pendientes del panel del admin (#list-notes): cada casilla marca o desmarca la tarea
@@ -29,7 +30,7 @@ export class Todo extends GlobalElement {
             const list_events = document.getElementById(this.id_todo)
             const url = task.getAttribute('data-url')
 
-            if (!list_events || !url) {
+            if (!list_events || !url || !is_same_origin(url)) {
                 return
             }
 

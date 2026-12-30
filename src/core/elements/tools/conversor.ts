@@ -33,7 +33,7 @@ export class Conversor {
                         element.value = element.value.replace(/[^IVXLCDMivxlcdm]/g, '').toUpperCase()
                     }
 
-                    this.result.innerHTML = element.value
+                    this.result.textContent = element.value
                 }
             })
         }
@@ -51,7 +51,7 @@ export class Conversor {
                         this.input_number.value = ''
 
                         if (this.result) {
-                            this.result.innerHTML = ''
+                            this.result.textContent = ''
                         }
 
                         this.input_number.setAttribute('data-type', element.value)

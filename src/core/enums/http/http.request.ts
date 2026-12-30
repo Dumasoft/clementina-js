@@ -1,5 +1,5 @@
 import {MethodsHttp} from './methods.http'
-import {get_csrf, get_headers_csrf} from '../../util/functions'
+import {get_csrf, get_headers_csrf, is_same_origin} from '../../util/functions'
 
 export class HttpRequest {
     private readonly method: MethodsHttp
@@ -13,6 +13,11 @@ export class HttpRequest {
 
     async call(): Promise<any> {
         if (this.url) {
+            // La petición lleva el token CSRF: no debe salir a otro dominio
+            if (!is_same_origin(this.url)) {
+                throw new Error('La petición no es de este sitio')
+            }
+
             const response = await fetch(
                 this.url,
                 this.content_request,

@@ -2,6 +2,7 @@ import {GlobalElement} from '../global.element'
 import {TypeEvent} from '../../enums/events/type.event'
 import {ElementModal, IDSModal} from '../../enums/elements/element.modal'
 import {IOptionsModal} from '../../interfaces/i.options.modal'
+import {is_same_origin} from '../../util/functions'
 
 export class Modal extends GlobalElement {
     private modal: HTMLElement | null = null
@@ -25,6 +26,12 @@ export class Modal extends GlobalElement {
         this.modal = document.createElement('div')
         this.modal.innerHTML = this.replace_mock()
 
+        // El título va como texto: puede llevar datos del usuario
+        const title = this.modal.querySelector('.modal--title h1')
+        if (title) {
+            title.textContent = this.getOptions().title
+        }
+
         element = (element) ? element : this.getDocument().body
         element.appendChild(this.modal)
 
@@ -46,8 +53,6 @@ export class Modal extends GlobalElement {
         return this.getOptions()
             .mock_modal
             .replace(ElementModal.ID, this.get_id())
-            .replace(ElementModal.TITLE, this.getOptions().title)
-            .replace(ElementModal.MESSAGE, this.getOptions().message)
             .replace(ElementModal.FOOTER, (this.getOptions().footer) ? this.getOptions().mock_footer : '')
     }
 
@@ -101,6 +106,10 @@ export class Modal extends GlobalElement {
     }
 
     donwload_file(url: string) {
+        if (!url || !is_same_origin(url)) {
+            return
+        }
+
         const link = document.createElement("a")
         link.href = url
         document.body.appendChild(link)
