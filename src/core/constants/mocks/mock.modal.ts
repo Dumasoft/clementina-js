@@ -101,6 +101,7 @@ export const NOTE_MODAL = `
 `
 
 export const NOTE_MODAL_FOOTER = `
+<div class="modal--message"></div>
 <div class="modal--footer">
     <div class="modal--buttons">
         <button class="btn btn--book btn--primary" id="modal-acept">Guardar</button>

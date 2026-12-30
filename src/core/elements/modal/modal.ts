@@ -2,7 +2,7 @@ import {GlobalElement} from '../global.element'
 import {TypeEvent} from '../../enums/events/type.event'
 import {ElementModal, IDSModal} from '../../enums/elements/element.modal'
 import {IOptionsModal} from '../../interfaces/i.options.modal'
-import {is_same_origin} from '../../util/functions'
+import {is_same_origin, show_error} from '../../util/functions'
 
 export class Modal extends GlobalElement {
     private modal: HTMLElement | null = null
@@ -143,6 +143,11 @@ export class Modal extends GlobalElement {
 
     close() {
         this.destroy()
+    }
+
+    // El aviso va encima del pie, siempre a la vista aunque el contenido tenga scroll
+    show_error(message: string) {
+        show_error(this.modal?.querySelector<HTMLElement>('.modal--message'), message)
     }
 
     save_urls(urls: Record<string, string>) {

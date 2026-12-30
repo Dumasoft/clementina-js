@@ -43,3 +43,23 @@ export function is_same_origin(url: string): boolean {
         return false
     }
 }
+
+/**
+ * Muestra un aviso de error al principio de un elemento, en lugar del que hubiera.
+ */
+export function show_error(container: HTMLElement | null | undefined, message: string): void {
+    if (!container) {
+        return
+    }
+
+    container.querySelector('.message--error')?.remove()
+
+    const alert = document.createElement('div')
+    alert.className = 'message message--error'
+    alert.setAttribute('role', 'alert')
+    alert.innerHTML = `
+        <div class="message--icon"><i class="fa-solid fa-circle-exclamation"></i></div>
+        <div class="message--text"></div>`
+    alert.querySelector('.message--text')!.textContent = message
+    container.prepend(alert)
+}

@@ -1,7 +1,10 @@
 module.exports = function (config) {
     config.set({
-        frameworks: ['mocha', 'chai'],
-        files: [{pattern: '../dist/index.js', type: 'module'}, 'test.js'],
+        basePath: '..',
+        // pnpm no deja que karma encuentre los plugins solo
+        plugins: [require('karma-mocha'), require('karma-mocha-reporter'), require('karma-chrome-launcher')],
+        frameworks: ['mocha'],
+        files: ['tmp/test.js'],
         reporters: ['mocha'],
         port: 9090,
         colors: true,

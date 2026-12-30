@@ -5,6 +5,7 @@ import {NOTE_MODAL, NOTE_MODAL_FOOTER} from "../constants/mocks/mock.modal";
 import {MethodsHttp} from "../enums/http/methods.http";
 import {TypeEvent} from "../enums/events/type.event";
 import {HttpRequest} from "../enums/http/http.request";
+import {get_csrf, show_error} from "../util/functions";
 
 export class Note extends GlobalElement {
     private updating = false
@@ -36,6 +37,10 @@ export class Note extends GlobalElement {
                         this.new_note()
                         this.edit_notes()
                     })
+                    .catch((error) => {
+                        console.error(error)
+                        show_error(div_notes, 'No se han podido cargar las notas. Recarga la página para intentarlo de nuevo.')
+                    })
             }
         }
     }
@@ -60,7 +65,7 @@ export class Note extends GlobalElement {
                     modal.create()
 
                     const field_parent = this.getFieldByName('parent') as HTMLInputElement
-                    if (field_parent && parent) {
+                    if (field_parent) {
                         field_parent.value = id ?? ''
                     }
 
@@ -103,11 +108,7 @@ export class Note extends GlobalElement {
                 modal.save_urls(urls)
 
                 modal.delete(() => {
-                    if (!this.updating) {
-                        this.delete_note(modal, urls['url_note'])
-                    }
-
-                    this.updating = true
+                    this.delete_note(modal, urls['url_note'])
                 })
 
                 modal.cancel(() => {
@@ -115,12 +116,7 @@ export class Note extends GlobalElement {
                 })
 
                 modal.accept(() => {
-
-                    if (!this.updating) {
-                        this.save_note(modal, urls['url_note'], MethodsHttp.PATCH)
-                    }
-
-                    this.updating = true
+                    this.save_note(modal, urls['url_note'], MethodsHttp.PATCH)
                 })
 
                 this.setValuesInInputs(data)
@@ -190,25 +186,41 @@ export class Note extends GlobalElement {
             return
         }
 
-        if (!this.get_csrf()) {
-            modal.close()
+        this.send(modal, url, method, values, 'No se ha podido guardar la nota. Inténtalo de nuevo.')
+    }
+
+    // Envía el cambio y recarga las notas. Si falla, el modal sigue abierto para no perder lo escrito.
+    private send(
+        modal: Modal,
+        url: string,
+        method: MethodsHttp,
+        values: Record<string, string> | null,
+        error_message: string
+    ) {
+        if (this.updating) {
+            return
+        }
+
+        if (!get_csrf()) {
+            modal.show_error('La página ha caducado. Copia lo que hayas escrito y recárgala.')
             return
         }
 
         this.updating = true
 
-        const request: HttpRequest = new HttpRequest(method, url)
+        const request = new HttpRequest(method, url)
         request.prepare_content(values)
-
         request.call()
             .then(() => {
-                this.updating = false
-                this.refresh_notes()
                 modal.close()
+                this.refresh_notes()
             })
-            .catch((error: any) => {
-                this.updating = false
+            .catch((error) => {
                 console.error(error)
+                modal.show_error(error_message)
+            })
+            .finally(() => {
+                this.updating = false
             })
     }
 
@@ -241,11 +253,6 @@ export class Note extends GlobalElement {
         return valid
     }
 
-    get_csrf(): string {
-        const input_csrf = document.querySelector('input[name="csrfmiddlewaretoken"]') as HTMLInputElement
-        return input_csrf.value
-    }
-
     // Las descargas de todas las notas, en la ficha del libro, solo se ven si el libro tiene alguna nota
     toggle_downloads(div_notes: HTMLElement): void {
         const downloads = document.getElementById('notes-downloads')
@@ -263,18 +270,7 @@ export class Note extends GlobalElement {
     }
 
     delete_note(modal: Modal, url: string) {
-        const request = new HttpRequest(MethodsHttp.DELETE, url)
-        request.prepare_content()
-        request.call()
-            .then(() => {
-                this.updating = false
-                this.refresh_notes()
-                modal.close()
-            })
-            .catch(() => {
-                this.updating = false
-                console.error("Error al eliminar")
-            })
+        this.send(modal, url, MethodsHttp.DELETE, null, 'No se ha podido eliminar la nota. Inténtalo de nuevo.')
     }
 
     expand_notes() {
