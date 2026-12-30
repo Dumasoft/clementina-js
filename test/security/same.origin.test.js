@@ -1,8 +1,9 @@
-import {expect} from 'chai'
-import {is_same_origin} from '../../tmp/core/util/functions.js'
-import {HttpRequest} from '../../tmp/core/enums/http/http.request.js'
-import {Todo} from '../../tmp/core/elements/todo/todo.js'
-import {Conversor} from '../../tmp/core/elements/tools/conversor.js'
+import {afterEach, describe, expect, it} from 'vitest'
+import {is_same_origin} from '../../src/core/util/functions'
+import {HttpRequest} from '../../src/core/enums/http/http.request'
+import {Todo} from '../../src/core/elements/todo/todo'
+import {Conversor} from '../../src/core/elements/tools/conversor'
+import {Modal} from '../../src/core/elements/modal/modal'
 import {json, mock_fetch, reset, wait} from '../helpers.js'
 
 describe('Seguridad', () => {
@@ -48,5 +49,24 @@ describe('Seguridad', () => {
         const result = document.getElementById('result-number')
         expect(result.children).to.have.length(0)
         expect(result.textContent).to.equal('<img src=x>')
+    })
+
+    it('solo descarga ficheros de este sitio', () => {
+        const opened = []
+        const click = HTMLAnchorElement.prototype.click
+        HTMLAnchorElement.prototype.click = function () {
+            opened.push(this.href)
+        }
+
+        try {
+            const modal = new Modal({title: '', mock_modal: '', mock_footer: '', footer: false}, document)
+            for (const url of ['javascript:alert(1)', 'https://evil.example/x.pdf', '', '/note/pdf/1/']) {
+                modal.donwload_file(url)
+            }
+        } finally {
+            HTMLAnchorElement.prototype.click = click
+        }
+
+        expect(opened).to.deep.equal([`${location.origin}/note/pdf/1/`])
     })
 })

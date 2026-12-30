@@ -1,5 +1,5 @@
-import {expect} from 'chai'
-import {Note} from '../../tmp/core/notes/note.js'
+import {afterEach, beforeEach, describe, expect, it} from 'vitest'
+import {Note} from '../../src/core/notes/note'
 import {json, mock_fetch, reset, wait} from '../helpers.js'
 
 const NOTES = `

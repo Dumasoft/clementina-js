@@ -15,30 +15,18 @@
         "apexcharts": "^3.45.2"
     },
     "devDependencies": {
-        "@github/prettier-config": "^0.0.6",
-        "@types/node": "^20.11.16",
-        "chai": "^5.0.3",
-        "eslint": "^8.56.0",
-        "eslint-plugin-github": "^4.10.1",
-        "karma": "^6.3.16",
-        "karma-chrome-launcher": "^3.1.0",
-        "karma-mocha": "^2.0.1",
-        "karma-mocha-reporter": "^2.2.5",
-        "minify": "^7.0.2",
-        "mocha": "^10.1.0",
-        "rollup": "^2.47.0",
-        "ts-node": "^9.1.1",
-        "typescript": "^5.3.3"
+        "@vitest/browser-playwright": "^5.1.2",
+        "oxlint": "^1.100.0",
+        "playwright": "^1.66.1",
+        "typescript": "^5.3.3",
+        "vite": "^8.4.6",
+        "vitest": "^5.1.2"
     },
     "scripts": {
-        "clean": "rm -rf dist",
-        "lint": "",
-        "prebuild": "npm run clean && npm run lint && mkdir dist",
-        "minify": "uglifyjs --compress --mangle --output dist/index.min.js -- dist/index.js",
-        "build": "tsc && rollup -c && npm run minify",
-        "prepublishOnly": "npm run build",
-        "pretest": "rm -rf tmp && tsc --outDir tmp --declaration false && rollup -c test/rollup.config.mjs --silent",
-        "test": "karma start ./test/karma.config.cjs"
+        "lint": "tsc --noEmit && oxlint src test",
+        "build": "vite build && tsc --emitDeclarationOnly",
+        "test": "vitest run",
+        "prepublishOnly": "pnpm run lint && pnpm run test && pnpm run build"
     },
     "repository": {
         "type": "git",
@@ -50,5 +38,6 @@
     "bugs": {
         "url": "https://github.com/Dumasoft/clementina-js/issues"
     },
-    "homepage": "https://github.com/Dumasoft/clementina-js#readme"
+    "homepage": "https://github.com/Dumasoft/clementina-js#readme",
+    "packageManager": "pnpm@12.31.0"
 }
