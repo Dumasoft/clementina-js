@@ -1,125 +1,38 @@
-/**
- * Comprueba si existe un elemento
- * @param element
- * @param document
- * @returns {boolean}
- */
-export function existsClass(element: string, document: Document): boolean {
-    return !!((document.querySelector(element)));
-}
-
-export function existsElementId(element: Element): boolean {
-    return !!element
-}
-
-/**
- *
- * @param element
- * @param clase
- * @returns {boolean}
- */
-export function hasClass(element: HTMLElement, clase: string): boolean {
-    return (element.classList.contains(clase));
-}
-
-/**
- *
- * @param element
- * @param clases
- * @param document
- */
-export function insertClass(element: string, clases: string, document: Document) {
-    insertDeleteClass(element, clases, 'insertar', document);
-}
-
-/**
- *
- * @param element
- * @param clases
- * @param document
- */
-export function deleteClass(element: string, clases: string, document: Document) {
-    insertDeleteClass(element, clases, 'eliminar', document);
-}
-
-/**
- *
- * @param element
- * @param clases
- * @param action
- * @param documentCustom
- */
-export function insertDeleteClass(element: string, clases: string, action: string, documentCustom: Document) {
-    const arrayClass: Array<string> = clases.split(' ');
-
-    arrayClass.forEach((clase: string) => {
-        const elements: NodeListOf<HTMLElement> = documentCustom.querySelectorAll(element);
-
-        elements.forEach(function (item: HTMLElement) {
-            (action === 'insertar') ? item.classList.add(clase) : item.classList.remove(clase);
-        });
-    });
-}
-
-/**
- * Elimina espacios en blanco al principio y al final de una cadena.
- *
- * @param {string} text
- * @returns {string} cadena sin espacios en blanco
- */
-export function crop(text: string): string {
-    return text.trim ? text.trim(): text.replace(/^\s+|\s+$/g, '');
-}
-
-/**
- * Devuelve un array de palabras a partir de una cadena.
- *
- * @param {string} text
- * @returns {string[]}
- */
-export function getTextArray(text: string): Array<string> {
-    return crop(text).split(/\s+/);
-}
-
-/**
- * Devuelve un uuid aleatorio
- */
-export function get_uuid4(): string {
-    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function(c) {
-        const r = Math.random() * 16 | 0, v = c == 'x' ? r : (r & 0x3 | 0x8);
-        return v.toString(16);
-    });
-}
-
-export function show_hide_element(content: HTMLElement | null): boolean {
-    if (content) {
-        if (content.style.display === 'none') {
-            content.style.display = 'block'
-            return true
-        } else {
-            content.style.display = 'none'
-        }
-    }
-
-    return false
-}
-
 export function get_csrf(): string {
-    const csrf_input: HTMLInputElement | null = document.querySelector('input[name="csrfmiddlewaretoken"]')
-    return csrf_input ? csrf_input.value : ''
+    return document.querySelector<HTMLInputElement>('input[name="csrfmiddlewaretoken"]')?.value ?? ''
 }
 
-export function get_headers_csrf() {
-    return {
-        'X-CSRFToken': get_csrf(),
-        'X-Requested-With': 'XMLHttpRequest'
+/**
+ * Indica si una URL, absoluta o relativa, es de este mismo sitio. Las que no son http(s), como javascript:, no lo son.
+ */
+export function is_same_origin(url: string): boolean {
+    try {
+        return new URL(url, document.baseURI).origin === window.location.origin
+    } catch {
+        return false
     }
 }
 
-export function get_host(): string {
-    return `${window.location.protocol}//${window.location.host}`
+/**
+ * Muestra un aviso de error al principio de un elemento, en lugar del que hubiera.
+ */
+export function show_error(container: HTMLElement | null | undefined, message: string): void {
+    if (!container) {
+        return
+    }
+
+    container.querySelector('.message--error')?.remove()
+
+    const alert = document.createElement('div')
+    alert.className = 'message message--error'
+    alert.setAttribute('role', 'alert')
+    alert.innerHTML = `
+        <div class="message--icon"><i class="fa-solid fa-circle-exclamation"></i></div>
+        <div class="message--text"></div>`
+    alert.querySelector('.message--text')!.textContent = message
+    container.prepend(alert)
 }
 
-export function get_full_url(url: string): string {
-    return `${get_host()}${url}`
+export function welcome(name_app: string, color: string): void {
+    console.log(`%c Bienvenido a ${name_app}`, `color: ${color}; font-size: 15px; font-weight: bold;`)
 }

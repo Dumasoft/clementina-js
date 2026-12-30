@@ -1,49 +1,44 @@
-import {GlobalElement} from "../global.element";
-import {ConfigureApi} from "../../api/settings/configure.api";
+import {send_request} from '../../util/request'
 
-export class Todo extends GlobalElement {
-    private readonly base_url: string
-    private readonly id_todo = 'list-notes'
-
-    constructor(options: any, document: Document) {
-        super(options, document)
-        this.base_url = window.location.origin
-        this.load_events()
-    }
-
-    load_events() {
-        if (document.getElementById(this.id_todo)) {
-            const tasks: NodeList = document.querySelectorAll('.check-note')
-
-            for (const task of tasks) {
-                this.check_task(task as HTMLElement);
-            }
+/**
+ * Lista de tareas pendientes del panel del admin (#list-notes): cada casilla marca o desmarca la tarea
+ * en el servidor (la URL de cada tarea va en su data-url) y actualiza la fila y el contador de pendientes
+ * ([data-panel-pending]) sin recargar.
+ */
+export class Todo {
+    constructor() {
+        for (const task of document.querySelectorAll<HTMLInputElement>('#list-notes .check-note')) {
+            task.addEventListener('change', () => this.save(task))
         }
     }
 
-    check_task(task: HTMLElement) {
-        task.addEventListener('change', (event: Event) => {
-            const element = event.target as HTMLElement
-            const id = element.getAttribute('data-id')
+    private async save(task: HTMLInputElement) {
+        const url = task.dataset.url
+        if (!url) {
+            return
+        }
 
-            const list_events = document.getElementById(this.id_todo)
+        const done = task.checked
+        this.paint(task, done)
 
-            if (list_events) {
-                const data = new FormData()
-                const configure_api = new ConfigureApi()
-                const headers = configure_api.prepare_header_token(list_events)
+        try {
+            await send_request('POST', url, {done: String(done)})
+        } catch (error) {
+            // Si la petición falla, la casilla y el contador vuelven a como estaban
+            console.error(error)
+            task.checked = !done
+            this.paint(task, !done)
+        }
+    }
 
-                const url = `${this.base_url}/api/v1/todo/taks/${id}/`
+    private paint(task: HTMLInputElement, done: boolean) {
+        task.closest('li')?.classList.toggle('is-done', done)
 
-                data.append('done', 'true')
+        const counter = document.querySelector('[data-panel-pending]')
 
-                fetch(url, {method: 'PATCH', headers: headers, body: data})
-                    .then((response: Response) => response.json())
-                    .then((data: any) => {
-                        console.log(data)
-                    })
-                    .catch((error) => console.log('ERROR', error))
-            }
-        })
+        if (counter) {
+            const pending = parseInt(counter.textContent || '0', 10) + (done ? -1 : 1)
+            counter.textContent = `${Math.max(0, pending)}`
+        }
     }
 }
