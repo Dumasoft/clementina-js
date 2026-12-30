@@ -21,15 +21,19 @@ import {DumaSoft} from '../../../../clementina-js/src/core/duma.soft'
 new DumaSoft('DumaSoft')
 ```
 
+El código está en `src/core`: `elements` (piezas de la página), `notes` y `library` (BookRiders) y `util` (peticiones y
+funciones comunes). Los tests, en `test`, arrancan cada aplicación completa con un servidor simulado.
+
 Al compilar un proyecto se usa lo que haya en esta carpeta en ese momento: comprueba antes en qué rama estás.
 
 | Módulo | HISPT | DumaSoft | BookRiders |
 |---|:-:|:-:|:-:|
 | `Menu`, `Layout`, `ConfigureAdmin` | | ✓ | ✓ |
 | `DisclosureMenu` (menú móvil accesible) | ✓ | | |
-| `DatePicker`, `Permissions` | ✓ | ✓ | |
+| `DatePicker` | ✓ | ✓ | ✓ |
+| `Permissions` | ✓ | ✓ | |
 | `Conversor` | ✓ | | |
-| `Todo`, `ApexChartWeb` | | ✓ | |
+| `Todo`, `ApexChartWeb`, `CopyButton`, `JsonEditor` | | ✓ | |
 | `Note`, `Book`, `Editor` | | | ✓ |
 
 ## Instalación
@@ -54,7 +58,8 @@ compilar DumaSoft, que toma ApexCharts de esta carpeta.
 
 ## Llevar un cambio a un proyecto
 
-1. Aquí: `pnpm run lint` y `pnpm test`.
+1. Aquí: `pnpm run lint` y `pnpm test`. Los proyectos usan TypeScript 4.9, más antiguo que el de aquí: compílalos
+   también, porque puede fallar en ellos algo que aquí pasa.
 2. En el proyecto: `./generate_assets.sh`, que compila el CSS y el JS en `recursos/dist`.
 3. En el proyecto: `make generate_assets`, que pone en las plantillas los nombres nuevos de los ficheros.
 4. Sube a git `recursos/dist` y las plantillas, también los ficheros nuevos.
@@ -64,7 +69,10 @@ que no va en las plantillas, pero tiene que estar en la misma carpeta.
 
 ## Seguridad
 
-- Las peticiones con token CSRF y las descargas solo van a este mismo sitio (`is_same_origin`).
+- Las peticiones se hacen con `send_request`, que añade el token CSRF y no deja salir de este sitio. Las descargas se
+  comprueban con `is_same_origin`.
+- DumaSoft tiene una CSP que solo ejecuta scripts en ficheros propios: el JavaScript va aquí, no dentro de las
+  plantillas.
 - Los datos se escriben con `textContent`. `innerHTML` es solo para plantillas propias.
 - La excepción es la lista de notas, que llega como HTML del servidor: BookRiders lo limpia antes con `nh3`.
 

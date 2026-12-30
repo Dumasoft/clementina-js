@@ -1,4 +1,4 @@
-import {afterEach, describe, expect, it} from 'vitest'
+import {afterEach, describe, expect, it, vi} from 'vitest'
 import {BookRiders} from '../../src/core/book.riders'
 import {DumaSoft} from '../../src/core/duma.soft'
 import {Hispt} from '../../src/core/hispt'
@@ -9,6 +9,8 @@ const $ = (selector) => document.querySelector(selector)
 afterEach(() => {
     reset()
     delete window.flatpickr
+    delete window.JSONEditor
+    vi.restoreAllMocks()
     localStorage.clear()
     document.documentElement.className = ''
 })
@@ -129,6 +131,61 @@ describe('Tareas de DumaSoft', () => {
         expect($('.check-note').checked).to.equal(false)
         expect($('li').classList.contains('is-done')).to.equal(false)
         expect($('[data-panel-pending]').textContent).to.equal('3')
+    })
+})
+
+describe('Botón de copiar de DumaSoft', () => {
+    const load = () => {
+        document.body.innerHTML = '<button data-copy="pip install x"><i class="fa-regular fa-copy"></i></button>'
+        new DumaSoft('test')
+        $('button').click()
+        return wait()
+    }
+
+    it('copia el texto y cambia el icono', async () => {
+        const write = vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue()
+        await load()
+        expect(write.mock.calls).to.deep.equal([['pip install x']])
+        expect($('i').className).to.equal('fa-solid fa-check')
+    })
+
+    it('no dice que ha copiado si el navegador no deja', async () => {
+        vi.spyOn(console, 'error').mockImplementation(() => {})
+        vi.spyOn(navigator.clipboard, 'writeText').mockRejectedValue(new Error('no'))
+        await load()
+        expect($('i').className).to.equal('fa-regular fa-copy')
+    })
+})
+
+describe('Editor de JSON de DumaSoft', () => {
+    const load = (value) => {
+        const editor = {value: null, text: null, workers: []}
+        window.JSONEditor = class {
+            static ace = {config: {setModuleUrl: (...args) => editor.workers.push(args)}}
+            constructor(container, options) { editor.options = options }
+            set(json) { editor.value = json }
+            get() { return editor.value }
+            setText(text) { editor.text = text }
+        }
+        document.body.innerHTML = `<div id="p" data-json-editor='{"mode": "code"}' data-worker="/w.js"></div>
+            <textarea id="p_textarea"></textarea>`
+        $('textarea').value = value
+        new DumaSoft('test')
+        return editor
+    }
+
+    it('carga el valor del campo y guarda los cambios', () => {
+        const editor = load('{"a": 1}')
+        expect(editor.value).to.deep.equal({a: 1})
+        expect(editor.options.mode).to.equal('code')
+        expect(editor.workers).to.deep.equal([['ace/mode/json_worker', '/w.js']])
+        editor.value = {a: 2}
+        editor.options.onChange()
+        expect($('textarea').value).to.equal('{"a":2}')
+    })
+
+    it('enseña tal cual un JSON incorrecto', () => {
+        expect(load('{mal').text).to.equal('{mal')
     })
 })
 

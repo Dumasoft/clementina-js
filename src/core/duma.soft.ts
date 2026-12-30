@@ -5,6 +5,8 @@ import {Todo} from './elements/todo/todo'
 import {ConfigureAdmin} from './elements/admin/configure.admin'
 import {Permissions} from './elements/admin/permissions'
 import {DatePicker} from './elements/calendar/date.picker'
+import {CopyButton} from './elements/copy/copy.button'
+import {JsonEditor} from './elements/editor/json.editor'
 import {welcome} from './util/functions'
 
 export class DumaSoft {
@@ -19,5 +21,7 @@ export class DumaSoft {
         new ConfigureAdmin()
         new Permissions(document)
         new DatePicker(document)
+        new CopyButton()
+        new JsonEditor()
     }
 }
