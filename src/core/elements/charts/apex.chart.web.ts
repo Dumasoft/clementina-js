@@ -1,4 +1,4 @@
-import ApexCharts from 'apexcharts';
+import {show_error} from '../../util/functions'
 
 type EvolutionUnit = 'day' | 'week' | 'month'
 
@@ -29,7 +29,7 @@ export class ApexChartWeb {
     private readonly id_chart = 'chart-evolution'
     private readonly id_data = 'chart-evolution-data'
 
-    get_evolution() {
+    async get_evolution() {
         const element_chart = document.getElementById(this.id_chart)
         const element_data = document.getElementById(this.id_data)
 
@@ -89,6 +89,13 @@ export class ApexChartWeb {
             tooltip: {x: {formatter: (time: number) => tooltip_date(time, unit)}},
         }
 
-        new ApexCharts(element_chart, options).render().then()
+        try {
+            // ApexCharts pesa unos 500 KB: se descarga solo en las páginas que tienen la gráfica
+            const {default: ApexCharts} = await import(/* webpackChunkName: "apexcharts" */ 'apexcharts')
+            await new ApexCharts(element_chart, options).render()
+        } catch (error) {
+            console.error(error)
+            show_error(element_chart, 'No se ha podido cargar la gráfica.')
+        }
     }
 }
